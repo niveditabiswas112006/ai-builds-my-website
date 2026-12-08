@@ -1,0 +1,357 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Fraunces', 'Playfair Display', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+    --bg-cream: #fcf9f3;
+    --bg-lavender: #f1ebfc;
+    --bg-navy: #141029;
+    --bg-plum: #211942;
+    --ink-dark: #19142b;
+    --ink-muted: #5a5275;
+    --accent-violet: #7c3aed;
+    --accent-pink: #ec4899;
+    --accent-sakura: #f9a8d4;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-align: start;
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+}
+
+p, li {
+    text-wrap: pretty;
+}
+
+/* Studio Hero & Atmospheric Glows */
+.studio-hero-bg {
+    background:
+        radial-gradient(60% 60% at 15% 15%, rgba(167, 139, 250, 0.25) 0%, transparent 65%),
+        radial-gradient(50% 50% at 88% 20%, rgba(244, 114, 182, 0.22) 0%, transparent 60%),
+        radial-gradient(55% 60% at 50% 100%, rgba(124, 58, 237, 0.28) 0%, transparent 70%),
+        linear-gradient(155deg, #120e24 0%, #1e173b 52%, #291c4a 100%);
+}
+
+.studio-cream-aurora {
+    background:
+        radial-gradient(45% 45% at 8% 12%, rgba(233, 213, 255, 0.55) 0%, transparent 70%),
+        radial-gradient(40% 40% at 92% 18%, rgba(252, 231, 243, 0.65) 0%, transparent 70%),
+        #fcf9f3;
+}
+
+/* Subtle floating sticker animations */
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(1.5deg);
+    }
+}
+
+@keyframes pulseSoft {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+.animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+    animation: floatSlow 7.5s ease-in-out 1.4s infinite;
+}
+
+.animate-pulse-soft {
+    animation: pulseSoft 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-float-slow,
+    .animate-float-delayed,
+    .animate-pulse-soft {
+        animation: none;
+    }
+}
+
+/* Scroll-story animated songbird companion */
+#scroll-story-bird {
+    transition: opacity 320ms ease;
+}
+
+#scroll-story-bird .bird-rig {
+    transition: transform 240ms ease-out;
+}
+
+#scroll-story-bird[data-bird-facing="right"] .bird-rig {
+    transform: scaleX(-1);
+}
+
+#scroll-story-bird[data-bird-state="departing"] {
+    opacity: 0 !important;
+}
+
+#scroll-story-bird[data-bird-state="flying"] .bird-wing-front {
+    animation: birdWingFlap 0.24s ease-in-out infinite alternate;
+}
+
+#scroll-story-bird[data-bird-state="flying"] .bird-wing-back {
+    animation: birdWingBackFlap 0.24s ease-in-out infinite alternate;
+}
+
+#scroll-story-bird[data-bird-state="flying"] .bird-feet {
+    opacity: 0.25;
+}
+
+#scroll-story-bird[data-bird-state="perched"] .bird-rig {
+    animation: birdPerchBob 2.6s ease-in-out infinite;
+}
+
+#scroll-story-bird[data-bird-state="perched"] .bird-tail {
+    animation: birdTailWag 3.2s ease-in-out infinite;
+}
+
+#scroll-story-bird[data-bird-state="perched"] .bird-wing-back {
+    opacity: 0;
+}
+
+#scroll-story-bird[data-bird-state="curious"] .bird-rig {
+    animation: birdCuriousHop 2.4s ease-in-out infinite;
+}
+
+#scroll-story-bird[data-bird-state="curious"] .bird-head {
+    animation: birdHeadTilt 2.8s ease-in-out infinite;
+}
+
+#scroll-story-bird[data-bird-state="curious"] .bird-wing-front {
+    animation: birdWingPreen 2.2s ease-in-out infinite;
+}
+
+#scroll-story-bird[data-bird-state="curious"] .bird-tail {
+    animation: birdTailWag 1.4s ease-in-out infinite;
+}
+
+#scroll-story-bird[data-bird-state="curious"] .bird-wing-back {
+    opacity: 0;
+}
+
+#scroll-story-bird[data-bird-state="curious"] .bird-chirp {
+    animation: birdChirpFloat 2.4s ease-in-out infinite;
+}
+
+#scroll-story-bird .bird-eye {
+    animation: birdBlink 4.2s infinite;
+}
+
+@keyframes birdWingFlap {
+    from { transform: rotate(12deg) scaleY(0.92); }
+    to { transform: rotate(-42deg) scaleY(1.06); }
+}
+
+@keyframes birdWingBackFlap {
+    from { transform: rotate(8deg) scaleY(0.9); }
+    to { transform: rotate(-34deg) scaleY(1.05); }
+}
+
+@keyframes birdPerchBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes birdCuriousHop {
+    0%, 62%, 100% { transform: translateY(0px) rotate(0deg); }
+    68% { transform: translateY(-8px) rotate(-3deg); }
+    76% { transform: translateY(0px) rotate(0deg); }
+    84% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes birdHeadTilt {
+    0%, 30%, 100% { transform: rotate(0deg); }
+    42%, 58% { transform: rotate(-13deg); }
+    72%, 86% { transform: rotate(11deg); }
+}
+
+@keyframes birdWingPreen {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    80% { transform: rotate(-16deg); }
+    90% { transform: rotate(-4deg); }
+}
+
+@keyframes birdTailWag {
+    0%, 100% { transform: rotate(0deg); }
+    40% { transform: rotate(10deg); }
+    70% { transform: rotate(-7deg); }
+}
+
+@keyframes birdBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.12); }
+}
+
+@keyframes birdChirpFloat {
+    0%, 25%, 100% { opacity: 0; transform: translate(0, 6px) scale(0.75); }
+    45%, 70% { opacity: 1; transform: translate(6px, -6px) scale(1); }
+}
+
+.bird-trail-arrow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    animation: birdArrowFade 1.8s ease-out forwards;
+}
+
+.bird-trail-footprint {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    animation: birdFootprintFade 2.4s ease-out forwards;
+}
+
+@keyframes birdArrowFade {
+    0% {
+        opacity: 0.9;
+        transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(1);
+    }
+    55% {
+        opacity: 0.65;
+        transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.95);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.7);
+    }
+}
+
+@keyframes birdFootprintFade {
+    0% {
+        opacity: 0;
+        transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.75);
+    }
+    15% {
+        opacity: 0.85;
+        transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(1);
+    }
+    65% {
+        opacity: 0.65;
+        transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.85);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #scroll-story-bird,
+    #scroll-story-bird * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Accessible modern form controls */
+.studio-input,
+.studio-select,
+.studio-textarea {
+    width: 100%;
+    font: inherit;
+    font-size: max(1rem, 1em);
+    line-height: 1.5;
+    min-height: 48px;
+    padding: 0.7rem 0.95rem;
+    border-radius: 0.875rem;
+    border: 1.5px solid #d7cff0;
+    background-color: #ffffff;
+    color: var(--ink-dark);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.studio-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.studio-input:focus-visible,
+.studio-select:focus-visible,
+.studio-textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #7c3aed;
+    outline-offset: 2px;
+}
+
+:is(.studio-input, .studio-select, .studio-textarea):is(:user-invalid, .user-invalid-fallback) {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+:is(.studio-input, .studio-select, .studio-textarea):is(:user-valid) {
+    border-color: #16a34a;
+}
+
+.field-error-msg {
+    display: none;
+    color: #b91c1c;
+    font-size: 0.875rem;
+    margin-top: 0.35rem;
+}
+
+:is(.studio-input, .studio-select, .studio-textarea):is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+    display: block;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Status pills */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}

@@ -1,0 +1,105 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Isolated CSS design system for generated & published business websites */
+:root {
+    --site-primary: #2d1b4e;
+    --site-secondary: #f6efe7;
+    --site-accent: #c86d51;
+    --site-surface: #fffdf9;
+    --site-text: #1f1b24;
+    --site-heading-font: 'Playfair Display', Georgia, serif;
+    --site-body-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.public-site-body {
+    background-color: var(--site-surface);
+    color: var(--site-text);
+    font-family: var(--site-body-font);
+    line-height: 1.65;
+}
+
+.site-heading {
+    font-family: var(--site-heading-font);
+    text-wrap: balance;
+}
+
+.site-navbar {
+    background-color: color-mix(in srgb, var(--site-surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid color-mix(in srgb, var(--site-primary) 12%, transparent);
+}
+
+.site-hero {
+    background:
+        radial-gradient(60% 70% at 85% 20%, color-mix(in srgb, var(--site-accent) 18%, transparent), transparent 65%),
+        linear-gradient(135deg, var(--site-secondary) 0%, var(--site-surface) 100%);
+    color: var(--site-text);
+}
+
+.btn-site-primary {
+    background-color: var(--site-primary);
+    border-color: var(--site-primary);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0.75rem 1.75rem;
+    font-weight: 600;
+    transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.btn-site-primary:hover {
+    background-color: var(--site-accent);
+    border-color: var(--site-accent);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-site-outline {
+    border: 1.5px solid var(--site-primary);
+    color: var(--site-primary);
+    border-radius: 999px;
+    padding: 0.75rem 1.75rem;
+    font-weight: 600;
+    background: transparent;
+}
+
+.btn-site-outline:hover {
+    background-color: var(--site-primary);
+    color: #ffffff;
+}
+
+.site-section-alt {
+    background-color: var(--site-secondary);
+}
+
+.site-card {
+    background-color: var(--site-surface);
+    border: 1px solid color-mix(in srgb, var(--site-primary) 12%, transparent);
+    border-radius: 1.125rem;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.site-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--site-primary) 22%, transparent);
+}
+
+.site-accent-pill {
+    display: inline-block;
+    background-color: color-mix(in srgb, var(--site-accent) 14%, transparent);
+    color: var(--site-accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+}
+
+.site-footer {
+    background-color: var(--site-primary);
+    color: #ffffff;
+}
