@@ -77,7 +77,7 @@
 
                                     <div>
                                         <label for="manual-{{ $item->id }}" class="block text-xs font-semibold text-slate-700 mb-1">Or enter the exact correct value manually:</label>
-                                        <input type="text" id="manual-{{ $item->id }}" name="resolutions[{{ $item->id }}]" placeholder="Type confirmed value (overrides selection above if filled)" class="studio-input">
+                                        <input type="text" id="manual-{{ $item->id }}" name="manual_resolutions[{{ $item->id }}]" placeholder="Type confirmed value (overrides selection above if filled)" class="studio-input">
                                     </div>
                                 </fieldset>
                             @endforeach
@@ -187,9 +187,15 @@
             <aside class="lg:col-span-4 space-y-6">
                 <div class="rounded-3xl bg-[#211942] text-white p-6 shadow-xl space-y-4">
                     <h2 class="font-display text-2xl font-bold">Ready to Build?</h2>
-                    <p class="text-xs text-purple-200 leading-relaxed">
-                        Once you save your confirmed details and resolve any conflicts, click below to generate your custom website using Gemini AI.
-                    </p>
+                    @if ($conflictingItems->isNotEmpty())
+                        <div class="p-3 rounded-2xl bg-amber-400/15 border border-amber-300/40 text-xs text-amber-100 leading-relaxed">
+                            <strong>1 step before generating:</strong> Select an option for each <strong>Conflicting Information</strong> item on the left and click <strong>Save Confirmed Details</strong> at the bottom first.
+                        </div>
+                    @else
+                        <div class="p-3 rounded-2xl bg-emerald-400/15 border border-emerald-300/40 text-xs text-emerald-100 leading-relaxed">
+                            <strong>Ready:</strong> No conflicts remaining. Click below to generate your custom website.
+                        </div>
+                    @endif
                     <form action="{{ route('businesses.generate', $business) }}" method="POST" data-loading-text="Generating Website with Gemini...">
                         @csrf
                         <button type="submit" class="w-full min-h-[48px] px-6 py-3.5 rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 text-white font-semibold shadow-lg hover:opacity-95 transition cursor-pointer">

@@ -51,6 +51,7 @@ class ClarificationController extends Controller
         $this->authorize('update', $business);
 
         $resolutions = $request->input('resolutions', []);
+        $manualResolutions = $request->input('manual_resolutions', []);
         $actions = $request->input('actions', []);
 
         foreach ($business->clarificationRequests()->where('status', 'open')->get() as $clarification) {
@@ -66,7 +67,8 @@ class ClarificationController extends Controller
                 continue;
             }
 
-            $value = trim((string) ($resolutions[$clarification->id] ?? ''));
+            $manualValue = trim((string) ($manualResolutions[$clarification->id] ?? ''));
+            $value = $manualValue !== '' ? $manualValue : trim((string) ($resolutions[$clarification->id] ?? ''));
             if ($value === '') {
                 continue;
             }

@@ -144,6 +144,11 @@ class ResearchAndClarificationEdgeCasesTest extends TestCase
                     'phone' => '+1 303 555 0101',
                 ]),
             ],
+            // Simulate browser submitting empty manual override inputs alongside radio selection
+            'manual_resolutions' => [
+                $phoneClarification->id => '',
+                $identityClarification->id => '',
+            ],
         ])->assertRedirect(route('businesses.clarify', $business));
 
         $this->assertDatabaseHas('verification_records', [
