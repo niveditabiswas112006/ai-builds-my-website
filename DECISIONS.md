@@ -56,24 +56,28 @@ The backend follows a clean Service-Controller-Policy architecture:
 
 ---
 
-## 6. Implemented Features vs. Current Limitations & Future Improvements
+## 6. Implemented Features, What Was Cut, and What's Next
 
-### Implemented
-- Full authentication, multi-business isolation, and Business Switcher
-- Multi-step onboarding with live file previews, duplicate SHA-256 detection, and validation
-- Real 8-stage research pipeline + PDF/CSV/TXT parsing
-- Full Clarification & Verification center
-- Gemini structured website generation, conditional sections, visual section editor, single-section regeneration (Accept/Reject), theme/font editor, and version restore
+### Implemented (Key Choices)
+- Full authentication, multi-business isolation, Business Switcher, and real-time `auth_activity_logs` mobile activity report + optional `ntfy` push notifications
+- Multi-step onboarding with live file previews, SHA-256 duplicate detection, SSRF-safe URL checks, and server-side validation
+- Real 8-stage research pipeline + `smalot/pdfparser` PDF/CSV/TXT parsing + Serper web search integration
+- Full Clarification & Verification center enforcing the *Never Invent Facts* rule
+- Gemini structured website generation (`gemini-3.5-flash-lite` with `503` fallback), conditional sections, visual section editor, single-section regeneration (Accept/Reject), theme/font editor, and version restore
 - Desktop/Tablet/Mobile preview and public `/sites/{slug}` publishing/unpublishing
-- Comprehensive automated PHPUnit feature & unit test suite
+- Production `Dockerfile` deployed live at `https://ai-builds-my-website-js44.onrender.com` and local MySQL `9.6.0` (`ai_builds_my_website`) migrated with 17 automated PHPUnit tests (140 assertions)
+
+### What Was Cut (Intentionally Simplified)
+- **Synchronous Research Pipeline instead of Queue Workers**: Research runs synchronously inside the request so single-container free-tier hosting (Render Free Tier) requires no separate Redis/Supervisor worker process.
+- **Predefined Curated Blade Templates instead of Freeform Drag-and-Drop Canvas**: Gemini outputs structured JSON mapped to sanitized, responsive Bootstrap 5 Blade components rather than arbitrary AI-generated HTML/JS—guaranteeing layout consistency and preventing XSS.
+- **No Unofficial Social Media Scraping Bypass**: Instead of headless Chromium/Selenium workarounds for Instagram/Facebook login walls, blocked social URLs are honestly marked `unavailable` and routed to owner upload/confirmation.
+- **Email Inbox Verification (`MustVerifyEmail`) Left Optional**: Signup logs users directly into the studio without requiring external SMTP setup during local/demo evaluation.
 
 ### Current Limitations
-- **Local MySQL Credentials**: Homebrew MySQL 9.6.0 is running locally with a password on `root@localhost`; `.env` uses SQLite for automated out-of-the-box local verification until the operator enters their MySQL credentials in `.env` and runs `php artisan migrate`.
-- **API Keys**: `GEMINI_API_KEY` and `WEB_SEARCH_API_KEY` must be added to `.env` by the operator for live external API calls (verified in tests via `Http::fake`).
 - **Scanned Image-Only PDFs**: Purely image-based PDFs without an embedded text layer return `empty` status unless OCR/Gemini vision is enabled.
-- **Localhost URLs**: `http://localhost:8000/sites/{slug}` is local-only until deployed to a public server/domain.
+- **Render Free Tier Ephemeral Disk**: On Render's `$0/month` Free Tier, local SQLite and uploaded files reset on container rebuilds/redeployments; attaching managed Cloud MySQL + S3/persistent volume resolves this in production.
 
-### Future Improvements
-- Queue-backed asynchronous research jobs with Server-Sent Events / polling progress bar for very large multi-PDF uploads.
+### What's Next (Future Improvements)
+- Queue-backed asynchronous research jobs with Server-Sent Events / live progress streaming for large multi-PDF uploads.
 - Gemini Vision OCR pass for photographed paper menus and Instagram screenshots.
-- Custom domain CNAME binding and SSL provisioning for published business sites.
+- Managed Cloud MySQL + S3 object storage + custom domain CNAME binding and SSL provisioning for published business sites.
