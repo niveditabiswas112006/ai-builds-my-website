@@ -35,7 +35,16 @@
             </ol>
         </nav>
 
-        <form action="{{ route('businesses.store') }}" method="POST" enctype="multipart/form-data" data-wizard-form data-loading-text="Saving & Preparing Research..." class="bg-white rounded-3xl border border-purple-200/80 shadow-xl p-6 sm:p-10 space-y-8">
+        @php
+            $initialStep = 0;
+            if ($errors->hasAny(['existing_website_url', 'google_business_url', 'instagram_url', 'facebook_url'])) {
+                $initialStep = 1;
+            } elseif ($errors->hasAny(['documents', 'documents.*', 'price_lists', 'price_lists.*', 'photos', 'photos.*', 'logo'])) {
+                $initialStep = 2;
+            }
+        @endphp
+
+        <form action="{{ route('businesses.store') }}" method="POST" enctype="multipart/form-data" data-wizard-form data-initial-step="{{ $initialStep }}" data-loading-text="Saving & Preparing Research..." class="bg-white rounded-3xl border border-purple-200/80 shadow-xl p-6 sm:p-10 space-y-8">
             @csrf
 
             {{-- STEP 1: Essentials --}}
@@ -102,27 +111,27 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                        <label for="existing_website_url" class="block text-sm font-semibold text-[#141029] mb-1.5">Existing website URL</label>
-                        <input type="url" id="existing_website_url" name="existing_website_url" value="{{ old('existing_website_url') }}" autocorrect="off" autocapitalize="none" spellcheck="false" class="studio-input" placeholder="https://..." data-error="web-url-error">
-                        <p id="web-url-error" class="field-error-msg">Enter a valid URL starting with http:// or https://.</p>
+                        <label for="existing_website_url" class="block text-sm font-semibold text-[#141029] mb-1.5">Existing website URL (optional)</label>
+                        <input type="url" id="existing_website_url" name="existing_website_url" value="{{ old('existing_website_url') }}" data-url-normalize autocorrect="off" autocapitalize="none" spellcheck="false" class="studio-input" placeholder="https://www.example.com (leave blank if none)" data-error="web-url-error">
+                        <p id="web-url-error" class="field-error-msg">Enter a valid URL starting with https:// or leave this field blank.</p>
                     </div>
 
                     <div>
-                        <label for="google_business_url" class="block text-sm font-semibold text-[#141029] mb-1.5">Google Business Profile URL</label>
-                        <input type="url" id="google_business_url" name="google_business_url" value="{{ old('google_business_url') }}" autocorrect="off" autocapitalize="none" spellcheck="false" class="studio-input" placeholder="https://maps.google.com/..." data-error="gbp-url-error">
-                        <p id="gbp-url-error" class="field-error-msg">Enter a valid URL starting with http:// or https://.</p>
+                        <label for="google_business_url" class="block text-sm font-semibold text-[#141029] mb-1.5">Google Business Profile URL (optional)</label>
+                        <input type="url" id="google_business_url" name="google_business_url" value="{{ old('google_business_url') }}" data-url-normalize autocorrect="off" autocapitalize="none" spellcheck="false" class="studio-input" placeholder="Google Maps link (leave blank if none)" data-error="gbp-url-error">
+                        <p id="gbp-url-error" class="field-error-msg">Enter a valid Google Maps URL starting with https:// or leave this field blank.</p>
                     </div>
 
                     <div>
-                        <label for="instagram_url" class="block text-sm font-semibold text-[#141029] mb-1.5">Instagram profile URL</label>
-                        <input type="url" id="instagram_url" name="instagram_url" value="{{ old('instagram_url') }}" autocorrect="off" autocapitalize="none" spellcheck="false" class="studio-input" placeholder="https://instagram.com/..." data-error="ig-url-error">
-                        <p id="ig-url-error" class="field-error-msg">Enter a valid URL starting with http:// or https://.</p>
+                        <label for="instagram_url" class="block text-sm font-semibold text-[#141029] mb-1.5">Instagram profile URL (optional)</label>
+                        <input type="url" id="instagram_url" name="instagram_url" value="{{ old('instagram_url') }}" data-url-normalize autocorrect="off" autocapitalize="none" spellcheck="false" class="studio-input" placeholder="https://instagram.com/... (leave blank if none)" data-error="ig-url-error">
+                        <p id="ig-url-error" class="field-error-msg">Enter a valid Instagram URL starting with https:// or leave blank.</p>
                     </div>
 
                     <div>
-                        <label for="facebook_url" class="block text-sm font-semibold text-[#141029] mb-1.5">Facebook page URL</label>
-                        <input type="url" id="facebook_url" name="facebook_url" value="{{ old('facebook_url') }}" autocorrect="off" autocapitalize="none" spellcheck="false" class="studio-input" placeholder="https://facebook.com/..." data-error="fb-url-error">
-                        <p id="fb-url-error" class="field-error-msg">Enter a valid URL starting with http:// or https://.</p>
+                        <label for="facebook_url" class="block text-sm font-semibold text-[#141029] mb-1.5">Facebook page URL (optional)</label>
+                        <input type="url" id="facebook_url" name="facebook_url" value="{{ old('facebook_url') }}" data-url-normalize autocorrect="off" autocapitalize="none" spellcheck="false" class="studio-input" placeholder="https://facebook.com/... (leave blank if none)" data-error="fb-url-error">
+                        <p id="fb-url-error" class="field-error-msg">Enter a valid Facebook URL starting with https:// or leave blank.</p>
                     </div>
                 </div>
 

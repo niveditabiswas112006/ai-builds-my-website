@@ -40,7 +40,21 @@ function initMultiStepWizard() {
 
     const steps = Array.from(wizard.querySelectorAll('[data-wizard-step]'));
     const indicators = Array.from(document.querySelectorAll('[data-step-indicator]'));
-    let currentIndex = 0;
+    let currentIndex = Number.parseInt(wizard.dataset.initialStep || '0', 10) || 0;
+
+    // Auto-normalize URLs like "www.example.com" -> "https://www.example.com" on blur
+    wizard.querySelectorAll('[data-url-normalize]').forEach((input) => {
+        input.addEventListener('blur', () => {
+            const val = input.value.trim();
+            if (!val || ['none', 'na', 'n/a', 'nil', '-'].includes(val.toLowerCase())) {
+                input.value = '';
+                return;
+            }
+            if (!val.includes('://') && /^[A-Za-z0-9.-]+\.[A-Za-z]{2,}(\/.*)?$/.test(val)) {
+                input.value = `https://${val}`;
+            }
+        });
+    });
 
     const showStep = (idx) => {
         currentIndex = Math.max(0, Math.min(idx, steps.length - 1));
@@ -89,7 +103,7 @@ function initMultiStepWizard() {
         });
     });
 
-    showStep(0);
+    showStep(currentIndex);
 }
 
 function initFileUploadPreviews() {

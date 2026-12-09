@@ -36,6 +36,19 @@ class BusinessController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $urlInputs = [];
+        foreach (['instagram_url', 'facebook_url', 'existing_website_url', 'google_business_url'] as $urlField) {
+            $raw = trim((string) $request->input($urlField, ''));
+            if ($raw === '' || in_array(strtolower($raw), ['none', 'na', 'n/a', 'nil', '-'], true)) {
+                $urlInputs[$urlField] = null;
+            } elseif (! str_contains($raw, '://') && preg_match('/^[A-Za-z0-9.-]+\.[A-Za-z]{2,}(\/.*)?$/', $raw)) {
+                $urlInputs[$urlField] = 'https://'.$raw;
+            } else {
+                $urlInputs[$urlField] = $raw;
+            }
+        }
+        $request->merge($urlInputs);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:191'],
             'city' => ['required', 'string', 'max:150'],
